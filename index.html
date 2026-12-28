@@ -2158,7 +2158,18 @@ html body header.top .hinf{display:grid!important;grid-template-columns:minmax(0
 }
 @media screen and (min-width:620px){#app .idg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important}}
 </style>
+<style>/* lux2 – cột phải trang Học tập/Rèn luyện bám theo khi cuộn (máy tính), cân đối hai cột (28/12/2026) */
+@media screen and (min-width:1100px){
+ #app .homeg{align-items:start}
+ #app .homeg>.lux-st{position:sticky;top:12px}
+}
+@media (prefers-reduced-motion:no-preference){#app .homeg>.hm2{transition:top .2s}}
+</style>
+<script>(function(){function chinh(){try{if(innerWidth<1100)return;[].forEach.call(document.querySelectorAll('#app .homeg>.hm2'),function(c){var h=c.getBoundingClientRect().height;c.classList.toggle('lux-st',h>0&&h<innerHeight-24);});}catch(e){}}
+var t=null;function hen(){clearTimeout(t);t=setTimeout(chinh,120);}
+addEventListener('resize',hen);addEventListener('click',hen,true);addEventListener('load',hen);setInterval(chinh,2500);})();</script>
 </head>
+
 
 <body>
 <header class="top hcn"><div class="wrap"><div class="hcf"><div class="hk1">Sở Giáo dục và Đào tạo An Giang</div><div class="hk2">Trường PTDTNT THCS &amp; THPT An Giang 1</div><i class="hdv" aria-hidden="true"></i><h1 class="t1"><span class="t1a">Học tập và rèn luyện</span> <span class="t1b">Toán 10, 11, 12</span></h1><div class="tsub">Ứng dụng học liệu số hỗ trợ ôn tập, rèn luyện và đánh giá thường xuyên môn Toán THPT</div><div class="hinf"><div class="hi1"><small>Giáo viên bộ môn</small><b>Nguyễn Minh Trường</b></div><div class="hi2" role="button" tabindex="0" aria-label="Mở lịch học tập"><div class="hiD"><small>Hôm nay</small><b id="hdt"></b></div><div><small>Giờ</small><b id="htm"></b></div></div></div></div></div></header>
