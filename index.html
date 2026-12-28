@@ -1924,7 +1924,7 @@ function hqOpen(c,st){var nm=((LOP[c]||[]).filter(function(r){return r[0]===st;}
   ov.addEventListener('click',function(e){if(e.target===ov||e.target.closest('[data-hqx]'))close();});document.addEventListener('keydown',ek);try{ov.querySelector('.hqx').focus();}catch(_){}}
 function chotBan(){var dc=diemCu();if(dc)return dc+chotBan0();return chotBan0();}
 function chotBan0(){if(ARCH||!(WK&&WK.chot&&WK.chot.hk1))return '';var c=Date.parse(WK.chot.hk1),n=Date.now();if(n<c-12*864e5)return '';return hk1Chot()?'<div class="chotb off" role="status"><b>🔒 Đã chốt điểm thường xuyên học kì I</b><span>Chốt lúc '+esc(chotTen())+': điểm rèn luyện hằng tuần và ôn tập học kì I đã khóa sổ. Các em tiếp tục tự ôn luyện để chuẩn bị kiểm tra chính thức.</span></div>':'<div class="chotb" role="status"><b>⏰ Chốt điểm thường xuyên học kì I: '+esc(chotTen())+'</b><span>Gồm điểm rèn luyện hằng tuần và ôn tập học kì I. Các em hoàn thành và gửi điểm trước giờ này để chuẩn bị kiểm tra chính thức. Bài em đã nộp trước 18:00 mà chưa kịp gửi (mất mạng) vẫn gửi được trong 6 giờ sau lúc nộp.'+(c-n<864e5?' <i class="chotc">Còn '+chotCon(Math.floor((c-n)/6e4))+'.</i>':'')+'</span>'+(c-n<6*36e5&&c-n>90*6e4?'<span class="chotg">Đề 90 phút: em nên bắt đầu trước <b>16:30</b> để kịp gửi điểm.</span>':'')+'</div>';}
-function footer(){return '<div class="foot ft1"><button type="button" class="ftup" aria-label="Về đầu trang"><i aria-hidden="true">▲</i> Về đầu trang</button><button type="button" class="ftup fti" data-a2hs="1" title="Thêm trang vào màn hình điện thoại"><i aria-hidden="true">📲</i> Cài lên máy</button><span class="ftcr">© 2026 Nguyễn Minh Trường – Tổ Toán, Trường PTDTNT THCS&amp;THPT An Giang 1.<br>Giữ bản quyền nội dung, đề và lời giải. Sao chép, sử dụng lại cần được tác giả đồng ý và ghi rõ nguồn.</span></div>';}
+function footer(){return '<div class="foot ft1"><button type="button" class="ftup" aria-label="Về đầu trang"><i aria-hidden="true">▲</i> Về đầu trang</button><button type="button" class="ftup fti" data-a2hs="1" title="Thêm trang vào màn hình điện thoại"><i aria-hidden="true">📲</i> Cài lên máy</button><button type="button" class="ftup ftg" data-gt="1" title="Giới thiệu ứng dụng và tác giả"><i aria-hidden="true">ⓘ</i> Giới thiệu</button><span class="ftcr">© 2026 Nguyễn Minh Trường – Tổ Toán, Trường PTDTNT THCS&amp;THPT An Giang 1.<br>Giữ bản quyền nội dung, đề và lời giải. Sao chép, sử dụng lại cần được tác giả đồng ý và ghi rõ nguồn.</span></div>';}
 /* Về đầu trang: chạy được cả khi trang nằm trong khung ứng dụng Claude (khung ngoài cuộn), khi phóng trang (zoom) và khi cuộn mượt bị ngắt. */
 function goTopAll(){
   var top=document.querySelector('header.top')||document.getElementById('app')||document.body;
@@ -4137,6 +4137,24 @@ function gan(){d.body.appendChild(b);ve();}if(d.body)gan();else d.addEventListen
 html.htw-solo [data-a2hs]{display:none!important}
 @media (prefers-reduced-motion:reduce){.htw-ins,.htw-im,.htw-ib{animation:none}}
 @media print{.htw-ins{display:none}}</style>
+<style>/* htw-gt – Giới thiệu ứng dụng và tác giả */
+.htw-gt .htw-ib{max-width:480px}.htw-gtr{display:grid;gap:8px;margin:4px 0 2px}
+.htw-gtr div{background:#fff;border:2px solid #ecd08a;border-radius:14px;padding:9px 12px;box-shadow:0 3px 0 #e2c68b}
+.htw-gtr small{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#a6741a}
+.htw-gtr b{color:#8a1f42}.htw-gtv{text-align:center;font-size:13px;color:#6b5418;margin-top:8px}
+.ftcr{cursor:pointer}</style>
+<script>(function(){var d=document,VER='Phiên bản 2.11 · cập nhật 29/12/2026';
+function mo(){if(d.querySelector('.htw-gt'))return;var m=d.createElement('div');m.className='htw-im htw-gt';
+m.innerHTML='<div class="htw-ib" role="dialog" aria-modal="true" aria-label="Giới thiệu"><div class="htw-hd"><img class="htw-ic" src="icon-192.png" alt=""><div><h3>Học tập và rèn luyện Toán 10, 11, 12</h3><p>Ứng dụng học liệu số môn Toán THPT · Toán AG1</p></div></div>'+
+'<div class="htw-gtr"><div><small>Tác giả</small><b>Nguyễn Minh Trường</b> – giáo viên Toán, Tổ Toán, Trường PTDTNT THCS &amp; THPT An Giang 1</div>'+
+'<div><small>Mục đích</small>Giúp học sinh ôn tập, rèn luyện hằng tuần và kiểm tra thường xuyên môn Toán 10, 11, 12 mọi lúc, mọi nơi; giáo viên theo dõi tiến bộ của từng em.</div>'+
+'<div><small>Căn cứ</small>Chương trình giáo dục phổ thông 2018 môn Toán và sách giáo khoa <i>Kết nối tri thức với cuộc sống</i>. Đề, đáp án và lời giải do tác giả biên soạn, kiểm định.</div>'+
+'<div><small>Bản quyền</small>© 2026 Nguyễn Minh Trường. Sao chép, sử dụng lại nội dung, đề và lời giải cần được tác giả đồng ý và ghi rõ nguồn.</div></div>'+
+'<div class="htw-gtv">'+VER+'</div><div class="htw-n"><button type="button" class="htw-p" data-x>Đóng</button></div></div>';
+m.addEventListener('click',function(e){if(e.target===m||e.target.hasAttribute('data-x'))m.remove();});m.addEventListener('keydown',function(e){if(e.key==='Escape')m.remove();});
+d.body.appendChild(m);var x=m.querySelector('[data-x]');if(x)x.focus();}
+window.HTW_GT=mo;
+d.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-gt],.ftcr');if(t){e.preventDefault();mo();}});})();</script>
 <script>(function(){var d=document,w=window,ua=navigator.userAgent||'';
 if('serviceWorker' in navigator&&location.protocol==='https:'){w.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});});}
 function solo(){return (w.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;}
