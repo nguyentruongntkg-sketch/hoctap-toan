@@ -2444,7 +2444,7 @@ function chonPack(){var g=window.ktxGiao?window.ktxGiao():null,pk=window.ktxXemT
   function xong(){LIM=Math.round(((!window.ktxXemThu&&g&&g.phut)||PACK.phut||45)*60);var c=(!window.ktxXemThu&&g)||{};MAX=(c.th>=3&&c.th<=10)?c.th:5;TT=(c.tt===75)?0.75:2/3;}
   if(!pk){PACK=PACK0;xong();return Promise.resolve();}
   if(PACK.pk===pk){xong();return Promise.resolve();}
-  return fetch('/_blob/'+encodeURIComponent(pk),{cache:'force-cache'}).then(function(r){if(!r.ok)throw new Error('pk');return r.json();}).then(function(j){if(!j||!j.ct)throw new Error('pk');j.pk=pk;PACK=j;xong();});}
+  return fetch(window.HT_BLOB?window.HT_BLOB(pk):'/_blob/'+encodeURIComponent(pk),{cache:'force-cache'}).then(function(r){if(!r.ok)throw new Error('pk');return r.json();}).then(function(j){if(!j||!j.ct)throw new Error('pk');j.pk=pk;PACK=j;xong();});}
 function soCau(){var s=PACK.so||{mcq:6,tf:2,sa:3};return s;}
 function DM(){return PACK.dm||{mcq:0.5,tf:2,sa:1};}
 function open(){chonPack().then(open0,function(){shell('<div class="ktx-top"><b>📝 KIỂM TRA TRÊN LỚP</b><span class="ktx-sp"></span><button class="ktx-x" id="ktx-cl">✕ Đóng</button></div><div class="ktx-wrap" style="max-width:640px"><div class="ktx-form ktx-c3"><p style="color:#b42318;font-weight:800">Chưa tải được đề kiểm tra. Em kiểm tra mạng rồi bấm lại nút Kiểm tra.</p></div></div>');$('ktx-cl').onclick=close;});}

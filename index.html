@@ -10,7 +10,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<script>/* Trang độc lập (GitHub Pages): danh sách lớp, bảng điểm, lịch giao bài lấy từ máy chủ Apps Script khi mở trang – mã nguồn công khai không chứa tên, điểm học sinh. */window.HT_EXEC='https://script.google.com/macros/s/AKfycbzfH-ToF0hEZ5OAcFdYvYwCbGL9pH2Jjltfur3fRSOzFOp70g4tCPIYm90LtU5wj4w0/exec';</script>
+<script>/* Trang độc lập (GitHub Pages): danh sách lớp, bảng điểm, lịch giao bài lấy từ máy chủ Apps Script khi mở trang – mã nguồn công khai không chứa tên, điểm học sinh. */window.HT_EXEC='https://script.google.com/macros/s/AKfycbzfH-ToF0hEZ5OAcFdYvYwCbGL9pH2Jjltfur3fRSOzFOp70g4tCPIYm90LtU5wj4w0/exec';window.HT_BLOB=function(id,xem){return window.HT_EXEC+'?dl='+(xem?'blobv':'blob')+'&id='+encodeURIComponent(id);};
+window.HT_TEP={upload:function(blob,o){if(!window.gvKy)return Promise.reject({code:'not_granted'});return new Promise(function(ok,no){var fr=new FileReader();fr.onload=function(){ok(String(fr.result).split(',')[1]||'');};fr.onerror=function(){no({code:'doc'});};fr.readAsDataURL(blob);}).then(function(b64){if(b64.length>12000000)throw {code:'too_large'};var id='gh'+Date.now()+Math.random().toString(36).slice(2,6),t=String(Date.now());return window.gvKy('UP|'+id+'|'+b64.length+'|'+t).then(function(ky){return fetch(window.HT_EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'up',id:id,type:(o&&o.type)||blob.type||'application/octet-stream',b64:b64,t:t,ky:ky})});}).then(function(r){return r.json();}).then(function(j){if(!j||!j.ok)throw {code:(j&&j.loi)||'loi',message:'Máy chủ chưa nhận tệp ('+((j&&j.loi)||'lỗi')+').'};return {id:j.id};});});},
+ list:function(){if(!window.gvKy)return Promise.resolve({assets:[]});var t=String(Date.now());return window.gvKy('TEP|'+t).then(function(ky){return fetch(window.HT_EXEC+'?dl=tep&t='+t+'&ky='+ky).then(function(r){return r.json();});}).then(function(j){return {assets:(j&&j.assets)||[]};},function(){return {assets:[]};});}};</script>
 <script src="https://script.google.com/macros/s/AKfycbzfH-ToF0hEZ5OAcFdYvYwCbGL9pH2Jjltfur3fRSOzFOp70g4tCPIYm90LtU5wj4w0/exec?dl=trang"></script>
 <script>(function(){try{if(window.HT_DL&&window.LOP&&Object.keys(window.LOP).length){localStorage.setItem('ht_dl',JSON.stringify({LOP:window.LOP,SCORES:window.SCORES,G:window.KTX_GIAO_SV,t:window.HT_DL}));}else{var c=JSON.parse(localStorage.getItem('ht_dl')||'null');if(c){window.LOP=c.LOP;window.SCORES=c.SCORES;if(!window.KTX_GIAO_SV)window.KTX_GIAO_SV=c.G||[];window.HT_DL_CU=c.t;}}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7182,7 +7184,7 @@ document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&
  if(g&&!laGV()&&g.lop&&lopHS()&&g.lop.indexOf(lopHS())<0&&!daNop()){bao('Chờ giáo viên giao bài','Bài kiểm tra đang mở dành cho lớp '+g.lop.join(', ')+'.');return;}
  if(window.KTX&&window.KTX.open){window.KTX.open();return;}
  if(b.dataset.busy)return;b.dataset.busy=1;var sm=b.querySelector('b');sm.textContent='Đang tải đề…';
- var sc=document.createElement('script');sc.src='kt/kiemtra.js?v=19';
+ var sc=document.createElement('script');sc.src='kt/kiemtra.js?v=20';
  sc.onload=function(){delete b.dataset.busy;ve();if(window.KTX)window.KTX.open();};
  sc.onerror=function(){delete b.dataset.busy;sm.textContent='Chưa tải được – em kiểm tra mạng rồi bấm lại';sc.remove();};
  document.head.appendChild(sc);},true);
@@ -7208,7 +7210,7 @@ document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&
 <script>/* Màn hình giáo viên – Kiểm tra trên lớp: tải kt/gv.js khi cần (bản 2 – 27/12/2026) */
 window.KTX_MAB={"s": "ffaa8c249b467b05ed64f911180d0a5c", "iv": "eca74a7a6ed34b9521abbb6f", "ct": "da47ea2b6f6ff67caa5f47c36d78d3f5f7c709d8b4db9cd1199bb34712283fec"};
 window.ktGV=function(){if(!window.ktxGV){window.gvMatKhau(function(){if(window.gvVao)window.gvVao();window.ktGV();});return;}
- if(window.KGV)return window.KGV.mo();var s=document.createElement('script');s.src='kt/gv.js?v=5';s.onload=function(){if(window.KGV)window.KGV.mo();};s.onerror=function(){s.remove();alert('Chưa tải được màn hình giáo viên – kiểm tra mạng rồi bấm lại.');};document.head.appendChild(s);};
+ if(window.KGV)return window.KGV.mo();var s=document.createElement('script');s.src='kt/gv.js?v=6';s.onload=function(){if(window.KGV)window.KGV.mo();};s.onerror=function(){s.remove();alert('Chưa tải được màn hình giáo viên – kiểm tra mạng rồi bấm lại.');};document.head.appendChild(s);};
 </script>
 <style>/* gvm – hộp mật khẩu giáo viên (27/12/2026) */
 .hinf .hi1{cursor:pointer}

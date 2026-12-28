@@ -6,9 +6,9 @@ if(window.KCH)return;
 function e(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function b64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
 function giai(pack,pw){var en=new TextEncoder();return crypto.subtle.importKey('raw',en.encode(pw),'PBKDF2',false,['deriveKey']).then(function(k){return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(pack.salt),iterations:pack.it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);}).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(pack.iv)},k,b64(pack.ct));}).then(function(buf){var P=JSON.parse(new TextDecoder().decode(buf));if(P.img&&P.img.length)P.de=JSON.parse(JSON.stringify(P.de).replace(/kimg:(\d+)/g,function(m,i){return P.img[+i]||'';}));return P;});}
-function napPack(bai,vkt){if(bai.pk)return fetch('/_blob/'+encodeURIComponent(bai.pk),{cache:'force-cache'}).then(function(r){if(!r.ok)throw new Error('Không tải được gói đề.');return r.json();});
+function napPack(bai,vkt){if(bai.pk)return fetch(window.HT_BLOB?window.HT_BLOB(bai.pk):'/_blob/'+encodeURIComponent(bai.pk),{cache:'force-cache'}).then(function(r){if(!r.ok)throw new Error('Không tải được gói đề.');return r.json();});
   return fetch('kt/kiemtra.js?v='+(vkt||'17'),{cache:'force-cache'}).then(function(r){return r.text();}).then(function(t){var m=/var PACK0=(\{[\s\S]*?\}),PACK=PACK0;/.exec(t);if(!m)throw new Error('Không đọc được đề có sẵn.');return JSON.parse(m[1]);});}
-function napLG(bai,pack,pw){var u=bai.pk?(pack.lg?'/_blob/'+encodeURIComponent(pack.lg):null):'kt/loigiai.json?v=1';if(!u)return Promise.resolve(null);
+function napLG(bai,pack,pw){var u=bai.pk?(pack.lg?(window.HT_BLOB?window.HT_BLOB(pack.lg):'/_blob/'+encodeURIComponent(pack.lg)):null):'kt/loigiai.json?v=1';if(!u)return Promise.resolve(null);
   return fetch(u,{cache:'force-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){return giai(j,pw);}).catch(function(){return null;});}
 function solOf(g){var L=S.L;if(!L)return null;if(L.sol&&Array.isArray(L.sol)){var x=(L.sol[g.mi]||{})[g.k];return x?x[g.i]:null;}if(L.so){var y=(L.so[g.k]||[])[g.o];return y?(typeof y==='string'?{h:y}:y):null;}return null;}
 function c(x){return String(x==null?'':x).replace(/^'/,'').trim();}
