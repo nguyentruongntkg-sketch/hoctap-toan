@@ -4723,7 +4723,7 @@ function start(opt,fresh){
 }
 function draftSave(){if(!S.ex||S.done)return;try{var used=Math.floor((Date.now()-S.t0)/1000);var ex=JSON.parse(JSON.stringify(S.ex,function(k,v){return k==='_st'?undefined:v;}));lsSet('draft',{v:1,at:Date.now(),opt:S.opt,ex:ex,ans:S.ans,used:used,left:S.left,lim:S.lim,title:S.title,deLab:S.deLab,wk:S.wk?S.wk.id:null});}catch(e){}}
 /* ---------- mở trong Messenger, Zalo, Facebook: đưa sang Chrome ---------- */
-var PAGE_URL='https://claude.ai/artifact/G4TsnUZkCK1pEphZuCv13s';
+var PAGE_URL='https://nguyentruongntkg-sketch.github.io/hoctap-toan/';
 var UA=navigator.userAgent||'',IAB=/FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger|Zalo|Instagram|Line\/|MicroMessenger|TikTok|musical_ly|BytedanceWebview/i.test(UA),IOS=/iPhone|iPad|iPod/i.test(UA),AND=/Android/i.test(UA);
 var IAB_INTENT='intent://'+PAGE_URL.replace(/^https:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(PAGE_URL)+';end';
 var iabOff=false;try{iabOff=sessionStorage.getItem('iabOff')==='1';}catch(e){}
@@ -7281,4 +7281,38 @@ function ve(){b.textContent=full()?'✕ Thoát toàn màn hình':'⛶ Toàn màn
 b.onclick=function(){try{if(full())(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{var p=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);if(p&&p.catch)p.catch(function(){});}}catch(x){}};
 d.addEventListener('fullscreenchange',ve);d.addEventListener('webkitfullscreenchange',ve);setInterval(ve,1500);
 function gan(){d.body.appendChild(b);ve();}if(d.body)gan();else d.addEventListener('DOMContentLoaded',gan);})();</script>
+<style>/* htw-ins – nút cài ứng dụng ra màn hình chính */
+.htw-ins{position:fixed;left:12px;bottom:12px;z-index:8000;border:0;border-radius:999px;padding:10px 15px;font:800 14px/1 "Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif;color:#5e122d;background:linear-gradient(180deg,#ffe8a3,#e0ac3a);box-shadow:0 4px 0 #a6741a,0 8px 18px rgba(94,18,45,.3);cursor:pointer}
+.htw-ins:active{transform:translateY(3px);box-shadow:0 1px 0 #a6741a}
+.htw-im{position:fixed;inset:0;z-index:9000;background:rgba(20,8,14,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.htw-ib{background:#fffaf0;border:3px solid #e3c063;border-radius:22px;max-width:440px;width:100%;padding:20px 20px 16px;box-shadow:0 8px 0 #c9971f,0 20px 40px rgba(0,0,0,.35);font:500 16px/1.5 "Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif;color:#3b2a10;max-height:90vh;overflow:auto}
+.htw-ib h3{margin:0 0 10px;font-size:20px;color:#8a1f42;text-align:center}
+.htw-ib ol{margin:8px 0 12px;padding-left:22px}.htw-ib li{margin:6px 0}
+.htw-ib b{color:#8a1f42}.htw-ib .htw-n{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.htw-ib button{border:0;border-radius:999px;padding:10px 18px;font:800 15px/1 "Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;color:#fff;background:linear-gradient(180deg,#b02d55,#5e122d);box-shadow:0 3px 0 #3d0b1d}
+.htw-ib button.htw-p{color:#5e122d;background:#f3e3b5;box-shadow:0 3px 0 #c9a54a}
+.htw-tt{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:9001;background:#0b2f78;color:#fff;padding:10px 16px;border-radius:12px;font:700 14px/1.3 "Be Vietnam Pro","Segoe UI",Arial,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+@media print{.htw-ins{display:none}}</style>
+<script>(function(){var d=document,w=window,ua=navigator.userAgent||'';
+if('serviceWorker' in navigator&&location.protocol==='https:'){w.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});});}
+function solo(){return (w.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;}
+if(solo())return;
+var ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var andr=/Android/i.test(ua),mob=ios||andr||/Mobi/i.test(ua);
+var inapp=/Zalo|FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|Messenger|; wv\)/i.test(ua);
+var ev=null,b=d.createElement('button');b.className='htw-ins';b.type='button';
+b.textContent=mob?'📲 Cài lên điện thoại':'💻 Cài lên máy tính';
+w.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;});
+w.addEventListener('appinstalled',function(){ev=null;b.remove();tt('Đã cài xong! Biểu tượng ∑ TOÁN có trên màn hình chính.');});
+function tt(m){var t=d.createElement('div');t.className='htw-tt';t.textContent=m;d.body.appendChild(t);setTimeout(function(){t.remove();},4000);}
+function hop(tit,html,nut){var m=d.createElement('div');m.className='htw-im';m.innerHTML='<div class="htw-ib" role="dialog" aria-modal="true"><h3>'+tit+'</h3>'+html+'<div class="htw-n">'+(nut||'')+'<button type="button" class="htw-p" data-x>Đóng</button></div></div>';
+m.addEventListener('click',function(e){if(e.target===m||e.target.hasAttribute('data-x'))m.remove();var c=e.target.closest&&e.target.closest('[data-cp]');if(c){var u=location.href.split('#')[0];(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){c.textContent='✓ Đã chép link';},function(){prompt('Chép link này:',u);});}});d.body.appendChild(m);}
+b.onclick=function(){
+if(ev){var e=ev;ev=null;e.prompt();(e.userChoice||Promise.resolve({})).then(function(r){if(r&&r.outcome==='accepted'){b.remove();}});return;}
+if(inapp){hop('Mở bằng trình duyệt để cài','<p>Em đang mở trang <b>trong Zalo / Facebook</b>, nơi này không cài được ứng dụng.</p><ol><li>Bấm <b>⋯</b> hoặc <b>⋮</b> ở góc trên bên phải.</li><li>Chọn <b>Mở bằng trình duyệt</b>'+(ios?' (Safari)':' (Chrome)')+'.</li><li>Ở trang mới, bấm lại nút <b>📲 Cài lên điện thoại</b>.</li></ol>','<button type="button" data-cp>📋 Chép link</button>');return;}
+if(ios){hop('Cài lên iPhone / iPad','<ol><li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên ↑) ở thanh dưới hoặc trên của Safari.</li><li>Kéo xuống, chọn <b>Thêm vào MH chính</b>.</li><li>Bấm <b>Thêm</b> ở góc trên bên phải.</li></ol><p>Biểu tượng <b>∑ TOÁN</b> sẽ có trên màn hình chính. Nếu không thấy mục này, em mở trang bằng <b>Safari</b> rồi làm lại.</p>');return;}
+if(andr){hop('Cài lên điện thoại Android','<ol><li>Bấm <b>⋮</b> (3 chấm) của Chrome.</li><li>Chọn <b>Thêm vào màn hình chính</b> hoặc <b>Cài đặt ứng dụng</b>.</li><li>Bấm <b>Cài đặt</b> (hoặc <b>Thêm</b>).</li></ol><p>Biểu tượng <b>∑ TOÁN</b> sẽ có trên màn hình chính.</p>');return;}
+hop('Cài lên máy tính','<ol><li>Mở trang bằng <b>Chrome</b> hoặc <b>Edge</b>.</li><li>Bấm biểu tượng <b>cài đặt</b> (màn hình có mũi tên ↓) ở cuối thanh địa chỉ, hoặc menu <b>⋮</b> → <b>Truyền, lưu và chia sẻ</b> → <b>Cài đặt trang dưới dạng ứng dụng</b>.</li><li>Bấm <b>Cài đặt</b>.</li></ol><p>Ứng dụng <b>Toán AG1</b> sẽ có ở màn hình nền và thanh tác vụ.</p>');};
+function ve(){b.style.display=d.getElementById('ktx-o')?'none':'';}
+function gan(){d.body.appendChild(b);ve();setInterval(ve,1500);}if(d.body)gan();else d.addEventListener('DOMContentLoaded',gan);})();</script>
 </body></html>
