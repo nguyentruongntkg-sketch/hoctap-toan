@@ -4147,6 +4147,36 @@ function gan(){d.body.appendChild(b);ve();}if(d.body)gan();else d.addEventListen
 html.htw-solo [data-a2hs]{display:none!important}
 @media (prefers-reduced-motion:reduce){.htw-ins,.htw-im,.htw-ib{animation:none}}
 @media print{.htw-ins{display:none}}</style>
+<style>/* htb – thanh gọn cố định trên cùng khi cuộn qua khung đầu trang */
+.htb{position:fixed;left:0;right:0;top:0;z-index:7500;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 7px) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));
+ background:linear-gradient(180deg,#a8285a,#6e1736);border-bottom:3px solid #e0ac3a;box-shadow:0 4px 0 rgba(120,72,12,.55),0 8px 18px rgba(60,8,26,.35);color:#fff;font-family:"Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif;
+ transform:translateY(-110%);transition:transform .22s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.htb.on{transform:none}
+.htb img{width:34px;height:34px;border-radius:9px;flex:none;box-shadow:0 3px 0 #0a2563}
+.htb .t{flex:1;min-width:0;line-height:1.15}.htb .t b{display:block;font-size:14px;font-weight:900;color:#ffe08a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
+.htb .t span{display:block;font-size:12.5px;font-weight:700;color:#fde7c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.htb .g{flex:none;background:#fff8e6;color:#8a1f42;border-radius:10px;padding:5px 9px;font-weight:900;font-size:15px;box-shadow:0 3px 0 #c9971f;font-variant-numeric:tabular-nums}
+html.htb-on .stnav{top:var(--htb-h,52px)}
+html.htb-on body #app .sbar,html.htb-on body #app .homeg>.lux-st{top:calc(var(--htb-h,52px) + 12px);transition:top .22s ease}
+@media (min-width:900px){.htb .t b{font-size:17px}.htb .t span{font-size:13px}}
+@media print{.htb{display:none!important}}
+@media (prefers-reduced-motion:reduce){.htb{transition:none}}</style>
+<script>(function(){var d=document,bar,hd,ngoai=false;
+function gio(){var n=new Date();return ('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2);}
+function ngay(){var n=new Date(),T=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'],x=('0'+n.getDate()).slice(-2)+'/'+('0'+(n.getMonth()+1)).slice(-2)+'/'+n.getFullYear();return (innerWidth>=600?T[n.getDay()]+', ':'')+x;}
+function chan(){return d.getElementById('ktx-o')||d.querySelector('#app div.bar,.htw-im,#bnkWait');}
+function ve(){if(!bar)return;var on=ngoai&&!chan();bar.classList.toggle('on',on);d.documentElement.classList.toggle('htb-on',on);
+ if(on)d.documentElement.style.setProperty('--htb-h',bar.offsetHeight+'px');}
+function dung(){hd=d.querySelector('header.top');if(!hd||bar)return;
+ bar=d.createElement('div');bar.className='htb';bar.setAttribute('role','button');bar.setAttribute('aria-label','Về đầu trang');
+ bar.innerHTML='<img src="icon-192.png" alt=""><div class="t"><b>Học tập &amp; rèn luyện Toán 10, 11, 12</b><span>GVBM Nguyễn Minh Trường · '+ngay()+'</span></div><div class="g">'+gio()+'</div>';
+ bar.addEventListener('click',function(){try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}});
+ d.body.appendChild(bar);
+ if('IntersectionObserver' in window){new IntersectionObserver(function(es){ngoai=!es[0].isIntersecting;ve();},{rootMargin:'-60px 0px 0px 0px'}).observe(hd);}
+ else window.addEventListener('scroll',function(){ngoai=hd.getBoundingClientRect().bottom<60;ve();},{passive:true});
+ setInterval(function(){var g=bar.querySelector('.g');if(g)g.textContent=gio();var sp=bar.querySelector('.t span');if(sp)sp.textContent='GVBM Nguyễn Minh Trường · '+ngay();
+  var h=d.querySelector('header.top');if(h&&h!==hd){hd=h;}ve();},1000);}
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',dung);else dung();})();</script>
 <style>/* htw-gt – Giới thiệu ứng dụng và tác giả */
 .htw-gt .htw-ib{max-width:480px}.htw-gtr{display:grid;gap:8px;margin:4px 0 2px}
 .htw-gtr div{background:#fff;border:2px solid #ecd08a;border-radius:14px;padding:9px 12px;box-shadow:0 3px 0 #e2c68b}
