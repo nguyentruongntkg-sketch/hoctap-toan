@@ -45,18 +45,37 @@ header p{margin:6px 0 0;color:#fde7e0;max-width:64ch;font-size:16px}
 <style>
 .sim{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;margin-top:16px}
 @media(max-width:940px){.sim{grid-template-columns:minmax(0,1fr)}}
-.view{position:relative;border-radius:20px;overflow:hidden;min-height:360px;height:min(62vh,560px);background:linear-gradient(180deg,#7cc3f2,#d7eefc);box-shadow:inset 0 0 0 2px var(--gd),0 7px 0 var(--mr),0 18px 34px rgba(79,15,38,.25);touch-action:none}
+.view{position:relative;border-radius:20px;overflow:hidden;height:min(64vh,580px);min-height:340px;background:linear-gradient(180deg,#7cc3f2,#d7eefc);box-shadow:inset 0 0 0 2px var(--gd),0 7px 0 var(--mr),0 18px 34px rgba(79,15,38,.25);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+@media(max-width:940px){.view{height:clamp(360px,92vw,520px)}}
 .view canvas{display:block;width:100%;height:100%}
-.hud{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
-.hud span{background:rgba(255,252,245,.92);color:var(--mr);font-weight:800;font-size:14px;border-radius:10px;padding:4px 10px;box-shadow:inset 0 0 0 1.5px var(--gd)}
-.cams{position:absolute;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
-.cams button{min-height:36px;border:0;border-radius:99px;padding:0 12px;font-size:13px;font-weight:800;color:var(--mr);background:rgba(255,252,245,.94);box-shadow:inset 0 0 0 1.5px var(--gd),0 3px 0 #c9a24a}
+.topbar{position:absolute;left:10px;right:10px;top:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;pointer-events:none}
+.topbar>*{pointer-events:auto}
+.stg{display:flex;gap:4px;flex-wrap:wrap}
+.stg span{font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(255,252,245,.8);color:#9b8a78;box-shadow:inset 0 0 0 1px #e3cfa0}
+.stg span.done{color:var(--ok);background:#ecf8f0;box-shadow:inset 0 0 0 1px #9ed5b0}
+.stg span.on{color:#fff;background:var(--mr2);box-shadow:inset 0 0 0 1.5px var(--gd2)}
+.hud{position:absolute;left:10px;top:48px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.hud span{background:rgba(255,252,245,.94);color:var(--mr);font-weight:800;font-size:14px;border-radius:10px;padding:3px 10px;box-shadow:inset 0 0 0 1.5px var(--gd)}
+.cams{display:flex;gap:6px}
+.cams button{min-height:34px;border:0;border-radius:99px;padding:0 12px;font-size:13px;font-weight:800;color:var(--mr);background:rgba(255,252,245,.95);box-shadow:inset 0 0 0 1.5px var(--gd),0 3px 0 #c9a24a}
 .cams button[aria-pressed=true]{background:var(--gold);color:#5a3a05}
+.big{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:clamp(56px,12vw,110px);font-weight:900;color:#fff;-webkit-text-stroke:3px var(--mr3);text-shadow:0 6px 0 var(--mr3),0 14px 30px rgba(0,0,0,.35);pointer-events:none;opacity:0}
+.big.pop{animation:pop .6s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.dock{position:absolute;left:10px;right:10px;bottom:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;pointer-events:none}
+.dock>*{pointer-events:auto}
+.gauge{position:relative;overflow:hidden;min-width:96px;white-space:nowrap;border-radius:12px;padding:5px 10px;background:rgba(255,252,245,.95);box-shadow:inset 0 0 0 1.5px var(--gd);font-size:13px}
+.gauge i{position:absolute;left:0;top:0;bottom:0;width:var(--g,0%);background:linear-gradient(90deg,#f6cf5b,#e0672f);opacity:.55;transition:width .1s}
+.gauge b{position:relative;color:var(--mr);font-weight:900}
+.gauge.par{text-align:right;font-weight:800;color:var(--mr)}
+.fire2{white-space:nowrap;min-width:150px;min-height:62px;border:0;border-radius:99px;padding:0 22px;font-size:21px;font-weight:900;letter-spacing:.02em;color:var(--gd2);background:radial-gradient(120% 120% at 50% 0,#e0492f,#9b2448 55%,#4f0f26);box-shadow:inset 0 0 0 3px var(--gd2),0 6px 0 var(--gd3),0 14px 28px rgba(79,15,38,.45);transition:transform .1s}
+.fire2:active{transform:translateY(5px);box-shadow:inset 0 0 0 3px var(--gd2),0 1px 0 var(--gd3)}
+.fire2[disabled]{opacity:.8}
+@media(max-width:620px){.cams button{min-height:32px;padding:0 9px;font-size:12px}.hud span{font-size:12px;padding:2px 8px}.stg span{font-size:11px;padding:2px 7px}.fire2{min-width:120px;min-height:56px;font-size:18px}.gauge{min-width:0;font-size:11px;padding:4px 7px}.gauge.par{max-width:34%;white-space:normal;line-height:1.25}.hud{top:auto;bottom:84px}}
 .lbl{position:absolute;transform:translate(-50%,-100%);pointer-events:none;font-size:12px;font-weight:800;color:#fff;background:rgba(79,15,38,.85);padding:2px 7px;border-radius:7px;white-space:nowrap}
 .lbl.g{background:rgba(255,246,216,.95);color:#5a3a05;box-shadow:inset 0 0 0 1px var(--gd3)}
+.lbl.r{background:transparent;color:#fff;text-shadow:0 1px 2px #000;font-weight:800;transform:translate(4px,-50%)}
 .lbl.m{background:transparent;color:#fff;text-shadow:0 1px 2px #000;font-weight:700;transform:translate(-50%,0)}
-@media(max-width:620px){.cams{top:auto;bottom:10px;right:8px}.cams button{min-height:34px;padding:0 10px;font-size:12px}.hud span{font-size:12px;padding:3px 8px}.tip3d{display:none}}
-.tip3d{position:absolute;left:12px;bottom:10px;font-size:12px;color:#123;background:rgba(255,255,255,.7);border-radius:8px;padding:2px 8px;pointer-events:none}
 .ctl{background:var(--cr);border-radius:20px;padding:16px;box-shadow:inset 0 0 0 2px var(--gd),0 7px 0 var(--gd3)}
 .ctl h2{font-size:20px;font-weight:900;color:var(--mr);margin-bottom:8px}
 .sl{margin:10px 0 12px}
@@ -78,14 +97,16 @@ header p{margin:6px 0 0;color:#fde7e0;max-width:64ch;font-size:16px}
 <main class="wrap">
   <section class="sim" aria-label="Mô phỏng phóng tên lửa nước">
     <div class="view" id="view">
-      <div class="hud" id="hud"><span>Chưa phóng</span></div>
-      <div class="cams" role="group" aria-label="Góc nhìn">
-        <button data-cam="side" aria-pressed="true">Nhìn ngang</button>
-        <button data-cam="3d" aria-pressed="false">Nhìn 3D</button>
-        <button data-cam="follow" aria-pressed="false">Theo tên lửa</button>
-      </div>
+      <div class="topbar"><div class="stg" id="stg"></div>
+        <div class="cams" role="group" aria-label="Góc nhìn"><button data-cam="side" aria-pressed="true">Nhìn ngang</button><button data-cam="3d" aria-pressed="false">3D</button><button data-cam="follow" aria-pressed="false">Theo tên lửa</button></div></div>
+      <div class="hud" id="hud"><span>Chọn thông số rồi bấm Phóng</span></div>
       <div id="labels"></div>
-      <div class="tip3d">Kéo để xoay · chụm/cuộn để phóng to</div>
+      <div class="big" id="big" aria-live="polite"></div>
+      <div class="dock">
+        <div class="gauge" aria-label="Đồng hồ áp suất"><i id="gauge"></i><b id="gaugeV">0,0 bar</b></div>
+        <button class="fire2" id="fire2">🚀 PHÓNG</button>
+        <div class="gauge par" id="par"></div>
+      </div>
     </div>
     <div class="ctl">
       <h2>Bệ phóng</h2>
@@ -150,6 +171,12 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 .map{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .map button{text-align:left;border:0;border-radius:14px;padding:10px 12px;background:#fff;box-shadow:inset 0 0 0 1.5px #ead7a6,0 4px 0 #e3c987;color:var(--ink);font-size:14.5px}
 .map button b{display:block;color:var(--mr);font-size:15.5px}
+.gtab input{width:90px;min-height:40px;border:0;border-radius:8px;text-align:center;font-weight:800;color:var(--mr);background:#fffdf6;box-shadow:inset 0 0 0 1.5px var(--gd)}
+.gtab input[type=checkbox]{width:22px;min-height:22px;box-shadow:none;accent-color:var(--mr2)}
+.gtab .rm{width:36px;height:36px;border:0;border-radius:50%;background:#f8ecc9;color:var(--mr);font-weight:900}
+.dlrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:4px 0 12px}.dlrow span{font-size:14.5px;color:var(--mute);flex:1 1 260px}
+.dl{display:inline-flex;align-items:center;min-height:50px;padding:0 18px;border-radius:14px;text-decoration:none;font-weight:900;color:#5a3a05;background:var(--gold);box-shadow:inset 0 0 0 2px var(--gd3),0 5px 0 var(--gd3)}
+.dl:active{transform:translateY(4px)}
 .warn{padding:12px 14px;border-radius:12px;background:#fff0f0;box-shadow:inset 0 0 0 1.5px #f1b3b3;font-size:15px}
 </style>
   <nav class="tabs" role="tablist" aria-label="Các trạm học tập">
@@ -164,6 +191,7 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
   <section class="st" id="t0">
     <h2>Dự án: Tên lửa nước của lớp em</h2>
     <div class="yc"><b>Câu hỏi dự án:</b> Làm thế nào để tên lửa nước của nhóm bay xa và ổn định nhất, và dùng Toán để dự đoán, kiểm chứng đường bay? <b>Sản phẩm:</b> một tên lửa nước, nhật kí phóng có số liệu, bản báo cáo dùng kiến thức Toán 10.</div>
+    <div class="dlrow"><a class="dl" href="Phieu_du_an_Ten_lua_nuoc_Toan10.docx" download>⬇ Tải bộ phiếu học tập (Word, 9 trang)</a><span>Phiếu giao nhiệm vụ, hướng dẫn chế tạo, hướng dẫn đo ngoài sân, nhật kí phóng, lập hàm từ số đo, thống kê, so sánh mô phỏng – thực tế, đánh giá sản phẩm.</span></div>
     <div class="steps5">
       <div><b>1</b><h4>Xác định vấn đề</h4><p>Đặt mục tiêu (tầm xa, độ cao, độ ổn định), thống nhất cách đo: thước dây, đồng hồ bấm giờ, quay video.</p></div>
       <div><b>2</b><h4>Kiến thức nền</h4><p>Ôn hàm số bậc hai, dấu tam thức, giá trị lượng giác, hệ thức lượng, vectơ, số đặc trưng (Trạm 1–5).</p></div>
