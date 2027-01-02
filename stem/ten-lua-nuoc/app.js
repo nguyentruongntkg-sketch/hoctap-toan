@@ -40,18 +40,18 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 view.prepend(renderer.domElement);
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x9fd4f7);
-scene.fog = new THREE.Fog(0x9fd4f7, 90, 200);
+scene.background = new THREE.Color(0xbfe6ff);
+scene.fog = new THREE.Fog(0xbfe6ff, 110, 230);
 const cam = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
-scene.add(new THREE.HemisphereLight(0xffffff, 0x5c8a3a, 0.75));
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d2c4, 0.85));
 const sun = new THREE.DirectionalLight(0xfff3d6, 0.9);
 sun.position.set(-20, 40, 30); sun.castShadow = true;
 sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -40, right: 80, top: 40, bottom: -40, near: 1, far: 150 });
 scene.add(sun);
 // mặt sân
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(260, 160), new THREE.MeshLambertMaterial({ color: 0x7fb45a }));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(260, 160), new THREE.MeshLambertMaterial({ color: 0xbdb5a3 }));
 ground.rotation.x = -Math.PI / 2; ground.position.set(40, 0, 0); ground.receiveShadow = true; scene.add(ground);
-const lane = new THREE.Mesh(new THREE.PlaneGeometry(64, 8), new THREE.MeshLambertMaterial({ color: 0x8cc163 }));
+const lane = new THREE.Mesh(new THREE.PlaneGeometry(66, 9), new THREE.MeshLambertMaterial({ color: 0x7ccf5a }));
 lane.rotation.x = -Math.PI / 2; lane.position.set(30, 0.005, 0); lane.receiveShadow = true; scene.add(lane);
 const lineMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 });
 for (let x = 0; x <= 60; x += 5) {
@@ -59,16 +59,21 @@ for (let x = 0; x <= 60; x += 5) {
   scene.add(new THREE.Line(g, lineMat));
 }
 { const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0.02, 0), new THREE.Vector3(62, 0.02, 0)]); scene.add(new THREE.Line(g, new THREE.LineDashedMaterial({ color: 0xffffff, dashSize: 0.6, gapSize: 0.4 }))); }
-// cây trang trí
-function tree(x, z, s) {
-  const t = new THREE.Group();
-  const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.25 * s, 0.35 * s, 2 * s, 8), new THREE.MeshLambertMaterial({ color: 0x7a5230 }));
-  tr.position.y = s; t.add(tr);
-  const cr = new THREE.Mesh(new THREE.SphereGeometry(1.6 * s, 12, 10), new THREE.MeshLambertMaterial({ color: 0x3f8f3a }));
-  cr.position.y = 2.8 * s; cr.castShadow = true; t.add(cr);
-  t.position.set(x, 0, z); scene.add(t);
+// sân trường: dãy lớp học, cột cờ, ghế đá, bồn hoa (không che đường bay)
+{
+  const box = (w, h, d, col, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color: col })); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; scene.add(m); return m; };
+  const Z = -30;
+  box(86, 9, 8, 0xfff1c9, 28, 4.5, Z);                       // tường dãy lớp
+  box(88, 0.6, 9.4, 0xc0392b, 28, 9.3, Z);                    // mái
+  box(86, 0.5, 2.4, 0xf3d9a4, 28, 4.6, Z + 5);                 // hành lang tầng 2
+  for (let x = -12; x <= 68; x += 5.5) { box(0.5, 9, 0.5, 0xe8c98a, x, 4.5, Z + 6); }
+  for (let fl = 0; fl < 2; fl++) for (let x = -11; x <= 67; x += 5.5) box(2.6, 1.8, 0.2, 0x8fd3ff, x + 2.2, 2.2 + fl * 4.4, Z + 4.05);
+  box(12, 2.2, 0.3, 0x7d1d3f, 28, 7.6, Z + 4.2);               // bảng tên
+  const pole = box(0.25, 12, 0.25, 0xf5f5f5, 74, 6, -14);
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.7), new THREE.MeshLambertMaterial({ color: 0xda251d, side: THREE.DoubleSide })); fl.position.set(75.3, 11, -14); scene.add(fl);
+  [[6, 10], [26, 10], [46, 10]].forEach(([x, z]) => { box(3, 0.45, 0.9, 0xb9b3a7, x, 0.45, z); box(0.4, 0.45, 0.8, 0x9c968b, x - 1.2, 0.22, z); box(0.4, 0.45, 0.8, 0x9c968b, x + 1.2, 0.22, z); });
+  [[16, -12], [40, -12], [62, 12]].forEach(([x, z]) => { box(4, 0.6, 4, 0xd9cdb4, x, 0.3, z); const fw = new THREE.Mesh(new THREE.SphereGeometry(1.5, 14, 10), new THREE.MeshLambertMaterial({ color: 0xf06fa0 })); fw.position.set(x, 1.1, z); fw.scale.y = 0.5; scene.add(fw); });
 }
-[[-8, -14, 1.3], [12, -22, 1.6], [34, -20, 1.4], [58, -16, 1.5], [70, 10, 1.7], [-10, 14, 1.2], [46, 24, 1.5]].forEach((a) => tree(...a));
 // bệ phóng
 const pad = new THREE.Group();
 const base = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.15, 1.4), new THREE.MeshLambertMaterial({ color: 0x8a8f98 }));
@@ -135,7 +140,7 @@ let drops = [];
 const LB = [];
 function label(text, pos, cls) { const e = document.createElement("div"); e.className = "lbl " + (cls || ""); e.textContent = text; $("labels").appendChild(e); const o = { e, pos }; LB.push(o); return o; }
 function clearLabels(filter) { for (let i = LB.length - 1; i >= 0; i--) if (!filter || filter(LB[i])) { LB[i].e.remove(); LB.splice(i, 1); } }
-for (let x = 0; x <= 60; x += 10) label(x + " m", new THREE.Vector3(x, 0, 4.6), "m").fixed = true;
+for (let x = 0; x <= 60; x += 10) { const o = label(x + " m", new THREE.Vector3(x, 0, 4.6), "m"); o.fixed = true; o.mx = x; }
 let dyn = [];
 function dynLabel(t, p, c) { const o = label(t, p, c); dyn.push(o); return o; }
 function clearDyn() { dyn.forEach((o) => { o.e.remove(); LB.splice(LB.indexOf(o), 1); }); dyn = []; }
@@ -258,9 +263,9 @@ function land() {
   flag.position.set(L.R, 0, 0); flag.visible = true; shadowDot.visible = false;
   emit(new THREE.Vector3(L.R, 0.1, 0), new THREE.Vector3(0, 1, 0), 40, 2.5, 3);
   dynLabel(`Đỉnh ${f(L.hA)} m · t = ${f(L.tA)} s`, new THREE.Vector3(L.xA, L.hA + 1.1, 0), "g");
-  dynLabel(`Chạm đất ${f(L.R, 1)} m · t = ${f(L.T)} s`, new THREE.Vector3(L.R, 2.4, 0));
+  dynLabel(`Chạm đất ${f(L.R, 1)} m · t = ${f(L.T)} s`, new THREE.Vector3(L.R, 0, 0), "d");
   $("rV").textContent = f(L.v0) + " m/s"; $("rT").textContent = f(L.T) + " s"; $("rH").textContent = f(L.hA) + " m"; $("rR").textContent = f(L.R, 1) + " m";
-  stage("land"); hud(L.T, L.R, 0); setFireBtn(false);
+  stage("land"); hud(L.T, L.R, 0); setFireBtn(false); learn();
   renderStation(cur);
 }
 const STG = [["pump", "Bơm khí"], ["count", "Đếm ngược"], ["fly", "Bay"], ["land", "Chạm đất"]];
@@ -268,6 +273,41 @@ function stage(k) { $("stg").innerHTML = STG.map(([id, t], i) => `<span class="$
 stage("");
 function hud(t, x, h) { $("hud").innerHTML = `<span>t = ${f(t)} s</span><span>x = ${f(x, 1)} m</span><span>h = ${f(Math.max(h, 0))} m</span>`; }
 function big(txt) { const e = $("big"); e.textContent = txt; e.classList.remove("pop"); void e.offsetWidth; if (txt) e.classList.add("pop"); }
+
+
+/* ---------- sau mỗi lần phóng: em học được gì ---------- */
+function learn() {
+  const P = LOG.length > 1 ? LOG[LOG.length - 2] : null, n = LOG.length;
+  const ch = P ? [["p", "áp suất", (v) => f(v, 1) + " bar"], ["w", "lượng nước", (v) => v + " ml"], ["al", "góc phóng", (v) => v + "°"]].filter(([k]) => P[k] !== L[k]) : [];
+  const arrow = (a, b, d = 2, u = " m") => { const dd = fr(b, d) - fr(a, d); return `${f(a, d)} → <b>${f(b, d)}</b>${u} <span class="${dd >= 0 ? "up" : "dn"}">(${dd >= 0 ? "+" : "−"}${f(Math.abs(dd), d)})</span>`; };
+  let cmp = "";
+  if (!P) cmp = `<p>Đây là lần phóng đầu tiên. Hãy đổi <b>một</b> thông số rồi phóng lại để so sánh: đó là cách làm thí nghiệm khoa học.</p>`;
+  else if (!ch.length) cmp = `<p>Lần này giữ nguyên mọi thông số nên kết quả giống lần trước: mô hình Toán cho cùng một đáp số. Ngoài thực tế, các lần phóng vẫn lệch nhau một chút (gió, rò khí), vì vậy cần phóng nhiều lần và tính số trung bình (Trạm 5).</p>`;
+  else {
+    const why = [];
+    if (ch.length > 1) why.push(`Lần này đổi cùng lúc ${ch.map((c) => c[1]).join(" và ")}, nên khó biết yếu tố nào gây ra thay đổi. Lần sau chỉ nên đổi một yếu tố.`);
+    else if (ch[0][0] === "al") why.push(`Chỉ đổi góc phóng: ${T("v_0")} giữ nguyên. Độ cao tăng khi góc lớn hơn vì ${T("h_{\\max} \\approx \\dfrac{v_0^2\\sin^2\\alpha}{2g}")}; tầm xa phụ thuộc ${T("\\sin 2\\alpha")} nên lớn nhất gần ${T("45^\\circ")}, và hai góc phụ nhau (ví dụ ${T("30^\\circ")} và ${T("60^\\circ")}) cho tầm xa gần bằng nhau.`);
+    else if (ch[0][0] === "p") why.push(`Chỉ đổi áp suất: ${T("v_0")} thay đổi từ ${f(P.v0)} thành ${f(L.v0)} m/s. Vì độ cao và tầm xa tỉ lệ với ${T("v_0^2")}, tăng áp suất làm cả hai tăng theo (với cùng góc).`);
+    else why.push(`Chỉ đổi lượng nước: ít nước thì lực đẩy yếu, nhiều nước thì tên lửa nặng và còn ít khí nén. Mô hình cho ${T("v_0")} lớn nhất khi nước khoảng một phần ba chai (khoảng 500 ml).`);
+    cmp = `<p>Thay đổi: ${ch.map(([k, t, fm]) => `${t} ${fm(P[k])} → <b>${fm(L[k])}</b>`).join("; ")}.</p>
+      <p>Độ cao lớn nhất: ${arrow(P.hA, L.hA)}. Tầm xa: ${arrow(P.R, L.R, 1)}. Thời gian bay: ${arrow(P.T, L.T, 2, " s")}.</p><p>${why.join(" ")}</p>`;
+  }
+  const bestR = LOG.reduce((a, b) => (b.R > a.R ? b : a)), bestH = LOG.reduce((a, b) => (b.hA > a.hA ? b : a));
+  const tip = L.al !== 45 && (!P || P.al === L.al) ? `Giữ áp suất và lượng nước, đổi góc sang 45° rồi phóng lại: tầm xa sẽ thế nào?`
+    : L.w < 350 || L.w > 700 ? `Thử lượng nước 500 ml (khoảng một phần ba chai) với cùng áp suất, góc: vận tốc đầu thay đổi ra sao?`
+    : L.al === 45 ? `Thử lần lượt 30° và 60°: tầm xa hai lần có gần bằng nhau không? Vì sao? (gợi ý: ${T("\\sin 60^\\circ = \\sin 120^\\circ")})` : `Vào Trạm 2 để tự lập hàm độ cao từ số đo của lần phóng này.`;
+  $("learn").innerHTML = `<div class="lrn"><h2>Lần phóng ${n}: em học được gì?</h2><div class="lg">
+    <div class="lc"><h3><b>1</b>Vectơ vận tốc đầu</h3><p>${T(`v_0 = ${Tx(L.v0)}\\ \\text{m/s},\\ \\alpha = ${L.al}^\\circ`)}</p><p>${T(`v_x = v_0\\cos\\alpha \\approx ${Tx(L.vx)}`)}, ${T(`v_y = v_0\\sin\\alpha \\approx ${Tx(L.vy)}`)} (m/s).</p><p>Thành phần ngang đưa tên lửa đi xa, thành phần đứng đưa tên lửa lên cao.</p></div>
+    <div class="lc"><h3><b>2</b>Hàm số bậc hai của độ cao</h3><p>${T(`h(t) = 0{,}3 + ${Tx(L.vy)}t - 4{,}9t^2`)}</p><p>Đỉnh parabol: ${T(`t_0 = \\dfrac{${Tx(L.vy)}}{9{,}8} \\approx ${Tx(L.tA)}`)} s, ${T(`h_{\\max} \\approx ${Tx(L.hA)}`)} m.</p><p>Chạm đất khi ${T("h(t) = 0")}: ${T(`t \\approx ${Tx(L.T)}`)} s; tầm xa ${T(`x = v_x t \\approx ${Tx(L.R, 1)}`)} m.</p></div>
+    <div class="lc cmp"><h3><b>3</b>So với lần trước</h3>${cmp}</div>
+    <div class="lc try"><h3><b>4</b>Thử tiếp</h3><p>${tip}</p><p>Xa nhất đến giờ: lần ${LOG.indexOf(bestR) + 1} (${f(bestR.R, 1)} m); cao nhất: lần ${LOG.indexOf(bestH) + 1} (${f(bestH.hA)} m).</p></div>
+  </div>
+  <div class="lgh"><h3>Nhật kí phóng</h3><button id="logclr">Xoá nhật kí</button></div>
+  <div class="scroll"><table class="data logt"><thead><tr><th>Lần</th><th>Áp suất</th><th>Nước</th><th>Góc</th><th>v₀ (m/s)</th><th>Độ cao lớn nhất (m)</th><th>Thời gian bay (s)</th><th>Tầm xa (m)</th></tr></thead><tbody>
+  ${LOG.map((F, i) => `<tr class="${F === bestR ? "best" : ""}"><td>${i + 1}</td><td>${f(F.p, 1)} bar</td><td>${F.w} ml</td><td>${F.al}°</td><td>${f(F.v0)}</td><td>${f(F.hA)}</td><td>${f(F.T)}</td><td>${f(F.R, 1)}</td></tr>`).reverse().join("")}</tbody></table></div>
+  <p class="note">Dòng tô vàng là lần bay xa nhất. Khi phóng thật, các nhóm ghi bảng này vào Phiếu 4 (nhật kí phóng) và so sánh với mô phỏng ở Phiếu 7.</p></div>`;
+  $("logclr").addEventListener("click", () => { LOG.splice(0, LOG.length - 1); learn(); });
+}
 
 /* ---------- vòng vẽ ---------- */
 const v3 = new THREE.Vector3(), tail = new THREE.Vector3(), dirV = new THREE.Vector3();
@@ -299,7 +339,7 @@ function loop(now) {
   const w = view.clientWidth, hh = view.clientHeight;
   for (const o of LB) {
     v3.copy(o.pos).project(cam);
-    const vis = v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05 && !(o.ry && o.ry > rulerMax);
+    const vis = v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05 && !(o.ry && o.ry > rulerMax) && !(o.mx !== undefined && L && !flying && !phase && Math.abs(o.mx - L.R) < 6);
     o.e.style.display = vis ? "" : "none";
     if (vis) { let X = (v3.x + 1) / 2 * w; if (!o.fixed) { const half = o.e.offsetWidth / 2; X = Math.min(w - half - 6, Math.max(half + 6, X)); } o.e.style.left = X + "px"; o.e.style.top = ((1 - v3.y) / 2 * hh) + "px"; }
   }
@@ -314,14 +354,14 @@ $("map").addEventListener("click", (e) => { const b = e.target.closest("[data-go
 function go(i) {
   cur = i;
   document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", +b.dataset.t === i));
-  for (let k = 0; k <= 5; k++) { $("t" + k).hidden = k !== i; if (k && k !== i) $("t" + k).innerHTML = ""; }
+  for (let k = 0; k <= 6; k++) { $("t" + k).hidden = k !== i; if (k && k !== i) $("t" + k).innerHTML = ""; }
   renderStation(i);
   try { history.replaceState(null, "", i ? "#tram-" + i : location.pathname + location.search); } catch (e) {}
 }
 const NEED = `<div class="need">Thầy/cô và các em hãy chọn áp suất, lượng nước, góc phóng rồi bấm 🚀 Phóng ở phía trên. Số liệu của trạm lấy từ lần phóng vừa thực hiện.</div>`;
 function scene3dFor(i) {
   hPlane.visible = i === 3 && !!L; if (hiSeg) { scene.remove(hiSeg); hiSeg = null; }
-  obsA.visible = obsB.visible = i === 4 && !!L; sight.forEach((s) => scene.remove(s)); sight = [];
+  obsA.visible = obsB.visible = (i === 4 || i === 6) && !!L; sight.forEach((s) => scene.remove(s)); sight = [];
   drops.forEach((d) => scene.remove(d)); if (i !== 5) drops = [];
   drawArrows(L || ARR, i === 1 || i === 0 || !L);
   clearLabels((o) => o.st);
@@ -489,8 +529,44 @@ const STN = [null,
     $("c5").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; L._f5 = b.dataset.v; L._E = null; renderStation(5); });
     $("run5").addEventListener("click", () => { runExp(); });
     if (L._E) showExp();
+  } },
+/* ---------- Trạm 6: Phương trình quy về bậc hai ---------- */
+{ head: `<h2>Trạm 6 · Ai nhặt được tên lửa trước?</h2><div class="yc"><b>Bài 18 – Phương trình quy về phương trình bậc hai.</b> Giải phương trình dạng ${T("\\sqrt{ax^2+bx+c} = dx+e")} bằng cách bình phương hai vế, rồi thử lại để loại nghiệm ngoại lai; vận dụng vào bài toán thực tế.</div>`,
+  body() {
+    const a = 20, s = 5, vA = 6, vB = 5;
+    const A2 = vB * vB - vA * vA, B2 = -2 * vA * vA * s, C2 = vB * vB * a * a - vA * vA * s * s; // 25(x²+400) = 36(x+5)²  ⇔  −11x² − 360x + 9100 = 0
+    const qa = -A2, qb = -B2, qc = -C2, D = qb * qb - 4 * qa * qc, x1 = (-qb + Math.sqrt(D)) / (2 * qa), x2 = (-qb - Math.sqrt(D)) / (2 * qa);
+    const R = L.R, tA = Math.sqrt(R * R + a * a) / vA, tB = (R + s) / vB, first = tA < tB ? "An" : "Bình";
+    L._Q = { x1, x2, tA, tB, first, a, s, vA, vB, D, qa, qb, qc };
+    return `<div class="two"><div>
+      <div class="task"><p>Khi tên lửa chạm đất, hai bạn cùng chạy đi nhặt. <b>An</b> (áo xanh) đứng ở vị trí ngắm ${T("A")}, cách bệ phóng ${T("O")} ${T(`OA = ${a}`)} m theo phương vuông góc với đường bay, chạy thẳng tới điểm rơi trên thảm cỏ với tốc độ ${T(`${vA}`)} m/s. <b>Bình</b> (áo xanh lá) đứng sau bệ ${T(`${s}`)} m (đúng quy định an toàn), chạy dọc đường chạy với tốc độ ${T(`${vB}`)} m/s. Tên lửa rơi trên đường bay, cách bệ ${T("x")} mét.</p>
+      <p><b>a)</b> Quãng đường An chạy là ${T(`\\sqrt{x^2 + ${a * a}}`)} (định lí Pythagore), của Bình là ${T(`x + ${s}`)}. Hai bạn đến cùng lúc khi ${T(`\\dfrac{\\sqrt{x^2+${a * a}}}{${vA}} = \\dfrac{x+${s}}{${vB}}`)}, tức ${T(`${vB}\\sqrt{x^2+${a * a}} = ${vA}(x+${s})`)}.</p>
+      <p>Bình phương hai vế và rút gọn được phương trình bậc hai ${T("px^2 + qx + r = 0")} với ${T("p > 0")}. Nhập các hệ số (số nguyên, chia cho ước chung nếu có):</p>
+      <div class="q"><label>${T("p =")}<input id="i6a" inputmode="decimal"></label><label>${T("q =")}<input id="i6b" inputmode="decimal"></label><label>${T("r =")}<input id="i6c" inputmode="decimal"></label><button class="ck" data-ck="a">Kiểm tra</button></div><p class="fb" id="fba"></p>
+      <details class="sol"><summary>Lời giải</summary><div>${T(`${vB * vB}(x^2 + ${a * a}) = ${vA * vA}(x + ${s})^2 \\iff ${vB * vB}x^2 + ${vB * vB * a * a} = ${vA * vA}x^2 + ${2 * vA * vA * s}x + ${vA * vA * s * s}`)} ${T(`\\iff ${qa}x^2 + ${qb}x - ${-qc} = 0`)}.</div></details></div>
+      <div class="task"><p><b>b)</b> Giải phương trình bậc hai, <b>thử lại</b> hai nghiệm với phương trình ban đầu. Tên lửa rơi cách bệ bao nhiêu mét thì hai bạn đến cùng lúc? (làm tròn hàng phần trăm)</p>
+      <div class="q"><label>${T("x \\approx")}<input id="i6d" inputmode="decimal"></label><span>m</span><button class="ck" data-ck="b">Kiểm tra</button></div><p class="fb" id="fbb"></p>
+      <details class="sol"><summary>Lời giải</summary><div>${T(`\\Delta = ${qb}^2 - 4\\cdot ${qa}\\cdot(${qc}) = ${Math.round(D)}`)}; ${T(`x_1 = \\dfrac{-${qb} + \\sqrt{\\Delta}}{${2 * qa}} \\approx ${Tx(x1)}`)}, ${T(`x_2 \\approx ${Tx(x2)}`)}.<br><b>Thử lại:</b> với ${T(`x_2 \\approx ${Tx(x2)}`)}, vế phải ${T(`${vA}(x+${s}) < 0`)} còn vế trái là căn bậc hai không âm, nên ${T("x_2")} là <b>nghiệm ngoại lai</b> (sinh ra khi bình phương), loại; hơn nữa ${T("x")} là khoảng cách nên ${T("x \\ge 0")}. Với ${T(`x_1`)}: hai vế cùng bằng khoảng ${Tx(vA * (x1 + s), 1)}, thoả mãn.<br>Kết luận: tên lửa rơi cách bệ khoảng ${Tx(x1)} m thì hai bạn đến cùng lúc.</div></details></div>
+    </div><div>
+      <div class="task"><p><b>c)</b> Lần phóng vừa rồi tên lửa rơi cách bệ ${T(`x = ${Tx(R, 1)}`)} m. Ai đến trước?</p>
+      <div class="chips" id="c6"><button data-v="An" aria-pressed="false">An</button><button data-v="Bình" aria-pressed="false">Bình</button></div><p class="fb" id="fbc"></p>
+      <details class="sol"><summary>Lời giải</summary><div>Thời gian An: ${T(`\\dfrac{\\sqrt{${Tx(R, 1)}^2 + ${a * a}}}{${vA}} \\approx ${Tx(tA)}`)} s; thời gian Bình: ${T(`\\dfrac{${Tx(R, 1)} + ${s}}{${vB}} \\approx ${Tx(tB)}`)} s. Vậy <b>${first}</b> đến trước.<br>Nhận xét: khi ${T(`x < ${Tx(x1)}`)} Bình (đứng gần) đến trước; khi ${T(`x > ${Tx(x1)}`)} An (chạy nhanh hơn) đến trước, dù phải chạy chéo. Đây là bài toán so sánh hai đại lượng, nối Bài 18 với dấu tam thức (Bài 17).</div></details></div>
+      <div class="task"><p><b>Ghi nhớ.</b> Giải ${T("\\sqrt{f(x)} = g(x)")}: bình phương hai vế được ${T("f(x) = g(x)^2")}, giải phương trình bậc hai, rồi <b>thử lại</b> (hoặc đặt điều kiện ${T("g(x) \\ge 0")}) để loại nghiệm ngoại lai.</p></div>
+    </div></div>`;
+  },
+  after(el) {
+    const Q = L._Q;
+    obsA.position.set(0, 0, Q.a); obsB.position.set(-Q.s, 0, 0); obsA.visible = obsB.visible = true;
+    const land_ = new THREE.Vector3(L.R, 0.05, 0);
+    sight.push(lineOf([new THREE.Vector3(0, 0.05, Q.a), land_], new THREE.LineDashedMaterial({ color: 0x2d6fd6, dashSize: 0.5, gapSize: 0.3 })));
+    sight.push(lineOf([new THREE.Vector3(-Q.s, 0.08, 0.3), new THREE.Vector3(L.R, 0.08, 0.3)], new THREE.LineDashedMaterial({ color: 0x0b7a3a, dashSize: 0.5, gapSize: 0.3 })));
+    label("An", new THREE.Vector3(0, 2.2, Q.a), "g").st = true; label("Bình", new THREE.Vector3(-Q.s, 2.2, 0), "g").st = true;
+    Object.assign(camS, { tx: L.R / 2, ty: 0, tz: Q.a / 2, r: Math.max(L.R, Q.a) * 1.6 + 8, th: -20 * deg, ph: 55 * deg }); markCustom();
+    bindChecks(el, { a: () => check("a", [["i6a", 11, 0, "p"], ["i6b", 360, 0, "q"], ["i6c", -9100, 0, "r"]]), b: () => check("b", [["i6d", Q.x1, 0.02, "x"]]) });
+    $("c6").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; $("c6").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); const ok = b.dataset.v === Q.first; $("fbc").className = "fb " + (ok ? "ok" : "no"); $("fbc").textContent = ok ? `Đúng: An mất khoảng ${f(Q.tA)} s, Bình mất khoảng ${f(Q.tB)} s.` : "Chưa đúng: hãy tính thời gian mỗi bạn (quãng đường : tốc độ) rồi so sánh."; });
   } }];
-{ const m = /#tram-(\d)/.exec(location.hash); if (m) setTimeout(() => go(+m[1]), 0); }
+
+{ const m = /#tram-([1-6])/.exec(location.hash); if (m) setTimeout(() => go(+m[1]), 0); }
 
 /* ---------- nguồn số liệu: mô phỏng hoặc số đo thật của nhóm ---------- */
 const GRP = (() => { let g = null; try { g = JSON.parse(localStorage.getItem("tln.nhom.v1")); } catch (e) {} return Object.assign({ mode: "sim", rows: [[0, ""], [0.5, ""], [1, ""], [1.5, ""], [2, ""], [2.5, ""]], sel: [0, 2, 4], name: "" }, g || {}); })();

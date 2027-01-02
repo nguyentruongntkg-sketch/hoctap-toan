@@ -46,15 +46,14 @@ header p{margin:6px 0 0;color:#fde7e0;max-width:64ch;font-size:16px}
 .sim{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;margin-top:16px}
 @media(max-width:940px){.sim{grid-template-columns:minmax(0,1fr)}}
 .view{position:relative;border-radius:20px;overflow:hidden;height:min(64vh,580px);min-height:340px;background:linear-gradient(180deg,#7cc3f2,#d7eefc);box-shadow:inset 0 0 0 2px var(--gd),0 7px 0 var(--mr),0 18px 34px rgba(79,15,38,.25);touch-action:pan-y;user-select:none;-webkit-user-select:none}
-@media(max-width:940px){.view{height:clamp(360px,92vw,520px)}}
+@media(max-width:940px){.view{height:clamp(330px,80vw,520px)}}
 .view canvas{display:block;width:100%;height:100%}
-.topbar{position:absolute;left:10px;right:10px;top:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;pointer-events:none}
-.topbar>*{pointer-events:auto}
+.vbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 .stg{display:flex;gap:4px;flex-wrap:wrap}
-.stg span{font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(255,252,245,.8);color:#9b8a78;box-shadow:inset 0 0 0 1px #e3cfa0}
+.stg span{font-size:13px;font-weight:800;padding:4px 10px;border-radius:99px;background:#fff;color:#9b8a78;box-shadow:inset 0 0 0 1px #e3cfa0}
 .stg span.done{color:var(--ok);background:#ecf8f0;box-shadow:inset 0 0 0 1px #9ed5b0}
 .stg span.on{color:#fff;background:var(--mr2);box-shadow:inset 0 0 0 1.5px var(--gd2)}
-.hud{position:absolute;left:10px;top:48px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.hud{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
 .hud span{background:rgba(255,252,245,.94);color:var(--mr);font-weight:800;font-size:14px;border-radius:10px;padding:3px 10px;box-shadow:inset 0 0 0 1.5px var(--gd)}
 .cams{display:flex;gap:6px}
 .cams button{min-height:34px;border:0;border-radius:99px;padding:0 12px;font-size:13px;font-weight:800;color:var(--mr);background:rgba(255,252,245,.95);box-shadow:inset 0 0 0 1.5px var(--gd),0 3px 0 #c9a24a}
@@ -71,11 +70,12 @@ header p{margin:6px 0 0;color:#fde7e0;max-width:64ch;font-size:16px}
 .fire2{white-space:nowrap;min-width:150px;min-height:62px;border:0;border-radius:99px;padding:0 22px;font-size:21px;font-weight:900;letter-spacing:.02em;color:var(--gd2);background:radial-gradient(120% 120% at 50% 0,#e0492f,#9b2448 55%,#4f0f26);box-shadow:inset 0 0 0 3px var(--gd2),0 6px 0 var(--gd3),0 14px 28px rgba(79,15,38,.45);transition:transform .1s}
 .fire2:active{transform:translateY(5px);box-shadow:inset 0 0 0 3px var(--gd2),0 1px 0 var(--gd3)}
 .fire2[disabled]{opacity:.8}
-@media(max-width:620px){.cams button{min-height:32px;padding:0 9px;font-size:12px}.hud span{font-size:12px;padding:2px 8px}.stg span{font-size:11px;padding:2px 7px}.fire2{min-width:120px;min-height:56px;font-size:18px}.gauge{min-width:0;font-size:11px;padding:4px 7px}.gauge.par{max-width:34%;white-space:normal;line-height:1.25}.hud{top:auto;bottom:84px}}
+@media(max-width:620px){.cams button{min-height:32px;padding:0 9px;font-size:12px}.hud span{font-size:12px;padding:2px 8px}.stg span{font-size:11px;padding:2px 7px}.fire2{min-width:120px;min-height:56px;font-size:18px}.gauge{min-width:0;font-size:11px;padding:4px 7px}.gauge.par{max-width:34%;white-space:normal;line-height:1.25}}
 .lbl{position:absolute;transform:translate(-50%,-100%);pointer-events:none;font-size:12px;font-weight:800;color:#fff;background:rgba(79,15,38,.85);padding:2px 7px;border-radius:7px;white-space:nowrap}
 .lbl.g{background:rgba(255,246,216,.95);color:#5a3a05;box-shadow:inset 0 0 0 1px var(--gd3)}
-.lbl.r{background:transparent;color:#fff;text-shadow:0 1px 2px #000;font-weight:800;transform:translate(4px,-50%)}
-.lbl.m{background:transparent;color:#fff;text-shadow:0 1px 2px #000;font-weight:700;transform:translate(-50%,0)}
+.lbl.r{background:transparent;color:#4f0f26;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;font-weight:900;transform:translate(4px,-50%)}
+.lbl.d{transform:translate(-50%,8px)}
+.lbl.m{background:transparent;color:#4f0f26;text-shadow:0 0 3px #fff,0 0 3px #fff;font-weight:900;transform:translate(-50%,0)}
 .ctl{background:var(--cr);border-radius:20px;padding:16px;box-shadow:inset 0 0 0 2px var(--gd),0 7px 0 var(--gd3)}
 .ctl h2{font-size:20px;font-weight:900;color:var(--mr);margin-bottom:8px}
 .sl{margin:10px 0 12px}
@@ -96,9 +96,10 @@ header p{margin:6px 0 0;color:#fde7e0;max-width:64ch;font-size:16px}
 </style>
 <main class="wrap">
   <section class="sim" aria-label="Mô phỏng phóng tên lửa nước">
+    <div class="vwrap">
+    <div class="vbar"><div class="stg" id="stg"></div>
+      <div class="cams" role="group" aria-label="Góc nhìn"><button data-cam="side" aria-pressed="true">Nhìn ngang</button><button data-cam="3d" aria-pressed="false">3D</button><button data-cam="follow" aria-pressed="false">Theo tên lửa</button></div></div>
     <div class="view" id="view">
-      <div class="topbar"><div class="stg" id="stg"></div>
-        <div class="cams" role="group" aria-label="Góc nhìn"><button data-cam="side" aria-pressed="true">Nhìn ngang</button><button data-cam="3d" aria-pressed="false">3D</button><button data-cam="follow" aria-pressed="false">Theo tên lửa</button></div></div>
       <div class="hud" id="hud"><span>Chọn thông số rồi bấm Phóng</span></div>
       <div id="labels"></div>
       <div class="big" id="big" aria-live="polite"></div>
@@ -107,6 +108,7 @@ header p{margin:6px 0 0;color:#fde7e0;max-width:64ch;font-size:16px}
         <button class="fire2" id="fire2">🚀 PHÓNG</button>
         <div class="gauge par" id="par"></div>
       </div>
+    </div>
     </div>
     <div class="ctl">
       <h2>Bệ phóng</h2>
@@ -123,8 +125,26 @@ header p{margin:6px 0 0;color:#fde7e0;max-width:64ch;font-size:16px}
       <p class="note">Mô hình học tập: bỏ qua sức cản không khí nên đường bay là một parabol; vận tốc đầu ước lượng theo áp suất và lượng nước. Tên lửa được vẽ phóng to để dễ quan sát.</p>
     </div>
   </section>
+  <section class="learn" id="learn" aria-live="polite"></section>
 
 <style>
+.learn{margin-top:18px}
+.learn:empty{display:none}
+.lrn{background:var(--cr);border-radius:20px;padding:clamp(14px,2.6vw,24px);box-shadow:inset 0 0 0 2px var(--gd),0 7px 0 var(--gd3)}
+.lrn h2{font-size:clamp(20px,2.8vw,26px);font-weight:900;color:var(--mr);margin-bottom:10px}
+.lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.lc{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:inset 0 0 0 1.5px #ead7a6}
+.lc h3{font-size:15px;font-weight:900;color:var(--mr2);margin:0 0 6px;display:flex;gap:8px;align-items:center}
+.lc h3 b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(180deg,var(--mr2),var(--mr3));color:var(--gd2);font-size:13px}
+.lc p{margin:4px 0;font-size:15.5px}
+.lc.cmp{background:#fff6dc;box-shadow:inset 0 0 0 1.5px var(--gd)}
+.lc.try{background:#eef8ff;box-shadow:inset 0 0 0 1.5px #a9d4f5}
+.up{color:var(--ok);font-weight:800}.dn{color:var(--bad);font-weight:800}
+.logt{margin-top:14px}
+.logt tr.best td{background:#fff2c6;font-weight:800}
+.lgh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
+.lgh h3{margin:0;font-size:17px;font-weight:900;color:var(--mr)}
+.lgh button{min-height:40px;border:0;border-radius:10px;padding:0 12px;font-weight:800;color:var(--mr);background:var(--btn);box-shadow:inset 0 0 0 1.5px var(--gd),0 3px 0 #c9a24a}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin:24px 0 0;padding:4px 2px 10px;scroll-snap-type:x mandatory}
 .tabs button{flex:none;scroll-snap-align:start;min-height:64px;border:0;border-radius:16px;padding:6px 14px;text-align:left;color:var(--mr);background:var(--btn);box-shadow:inset 0 0 0 1.5px var(--gd),0 5px 0 #c9a24a;transition:transform .12s}
 .tabs button b{display:block;font-size:15px;font-weight:900}
@@ -186,6 +206,7 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
     <button role="tab" data-t="3" aria-selected="false"><b>Trạm 3 · Dấu tam thức</b><span>Bài 17</span></button>
     <button role="tab" data-t="4" aria-selected="false"><b>Trạm 4 · Thước ngắm</b><span>Bài 5, Bài 6</span></button>
     <button role="tab" data-t="5" aria-selected="false"><b>Trạm 5 · Thống kê</b><span>Chương V</span></button>
+    <button role="tab" data-t="6" aria-selected="false"><b>Trạm 6 · Ai nhặt trước?</b><span>Bài 18</span></button>
   </nav>
 
   <section class="st" id="t0">
@@ -194,7 +215,7 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
     <div class="dlrow"><a class="dl" href="Phieu_du_an_Ten_lua_nuoc_Toan10.docx" download>⬇ Tải bộ phiếu học tập (Word, 9 trang)</a><span>Phiếu giao nhiệm vụ, hướng dẫn chế tạo, hướng dẫn đo ngoài sân, nhật kí phóng, lập hàm từ số đo, thống kê, so sánh mô phỏng – thực tế, đánh giá sản phẩm.</span></div>
     <div class="steps5">
       <div><b>1</b><h4>Xác định vấn đề</h4><p>Đặt mục tiêu (tầm xa, độ cao, độ ổn định), thống nhất cách đo: thước dây, đồng hồ bấm giờ, quay video.</p></div>
-      <div><b>2</b><h4>Kiến thức nền</h4><p>Ôn hàm số bậc hai, dấu tam thức, giá trị lượng giác, hệ thức lượng, vectơ, số đặc trưng (Trạm 1–5).</p></div>
+      <div><b>2</b><h4>Kiến thức nền</h4><p>Ôn hàm số bậc hai, dấu tam thức, phương trình quy về bậc hai, giá trị lượng giác, hệ thức lượng, vectơ, số đặc trưng (Trạm 1–6).</p></div>
       <div><b>3</b><h4>Giải pháp và bản vẽ</h4><p>Chọn lượng nước, áp suất, góc phóng; thử trước trên mô phỏng; vẽ thiết kế thân, mũi, cánh.</p></div>
       <div><b>4</b><h4>Chế tạo và thử nghiệm</h4><p>Lắp tên lửa, phóng nhiều lần, ghi nhật kí; đo độ cao bằng thước ngắm, đo tầm xa bằng thước dây.</p></div>
       <div><b>5</b><h4>Báo cáo và cải tiến</h4><p>Lập hàm độ cao, phân tích số liệu, so sánh với mô phỏng, đề xuất cải tiến, trình bày trước lớp.</p></div>
@@ -208,6 +229,7 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
           <button data-go="3"><b>Bài 17 · Dấu tam thức bậc hai</b>Khoảng thời gian tên lửa bay cao hơn một mức cho trước.</button>
           <button data-go="4"><b>Bài 5, Bài 6 · Lượng giác, hệ thức lượng</b>Đo độ cao gián tiếp bằng thước ngắm từ một hoặc hai vị trí.</button>
           <button data-go="5"><b>Chương V · Số đặc trưng</b>So sánh tầm xa theo góc, lượng nước, áp suất: số trung bình, độ lệch chuẩn.</button>
+          <button data-go="6"><b>Bài 18 · Phương trình quy về bậc hai</b>Hai bạn chạy đi nhặt tên lửa: lập và giải phương trình chứa căn, thử lại nghiệm.</button>
         </div>
         <h3>Vật liệu cho mỗi nhóm</h3>
         <ul class="tight"><li>Chai nhựa nước ngọt 1,5 lít (chai có ga, thành dày), nút cao su có van, bơm xe đạp có đồng hồ áp suất.</li><li>Bìa cứng hoặc nhựa làm cánh, băng dính, đất nặn làm mũi.</li><li>Bệ phóng ống nhựa có thước đo góc, thước dây 50 m, đồng hồ bấm giờ, thước ngắm tự làm.</li></ul>
@@ -233,6 +255,7 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
   <section class="st" id="t3" hidden></section>
   <section class="st" id="t4" hidden></section>
   <section class="st" id="t5" hidden></section>
+  <section class="st" id="t6" hidden></section>
 </main>
 
 <style>
